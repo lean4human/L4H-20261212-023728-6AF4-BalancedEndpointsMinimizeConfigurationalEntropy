@@ -24,6 +24,30 @@
           "value": "这一猜想若成立，只需受保护模的个数和谱区间的两个端点，即可明确给出受保护构型熵的锐下界。它要求比较所有可行的受保护谱总和。"
         }
       },
+      "review": {
+        "boundary_cases": "The half cut has coincident endpoints at one half, as stated on page twelve. In dimension zero the empty spectrum is available and the empty product gives the mass one at count zero. In dimension one the count distinguishes the Bernoulli outcomes and configurational entropy is zero.",
+        "correspondence": {
+          "conclusion": "For each of the two rounded halves of the protected dimension, the vector with that many lower endpoints and the remaining upper endpoints lies in the box and has entropy no larger than any vector in that box. The two counts coincide in even dimension and differ by one in odd dimension.",
+          "correspondence": "Finite subsets of the Lean index type encode the success positions of Equation Fifteen. The subtraction of count entropy implements the configurational entropy after Equation Seventeen. The first coordinates represent a chosen ordering of the endpoint multiset, and the two conjuncts express attainment and the universal lower bound.",
+          "definitions": "Section Three, subsection One, gives the probability of each particle count in Equation Fifteen. Equation Seventeen and the paragraph following it give the sum of binary entropies, the number entropy, and their difference. Page twelve gives the interval for the protected eigenvalues.",
+          "hypotheses": "The cut denominator is an integer at least two and the dimension is the number of protected eigenvalues. The unprotected part is assumed able to maintain the prescribed average total particle number across the allowed protected sums. The mathematical optimization consequently uses the full closed box of protected coordinates.",
+          "reviewer": "site-review--bSjMiahZBikcXZ-DjNMNjkAJQGDIOh2vvnIljKk5Zo",
+          "scope": "The target covers the abstract protected-spectrum minimization posed under the free-sum premise in Method One. Physical attainability in a specified Hamiltonian, the stronger bounds for particular cuts in Method Two, and a classification of all minimizers are outside that question.",
+          "source_statement": "The first arXiv version of the Monkman and Sirker paper poses the free-sum optimization after Figure Three on page thirteen. The second running paragraph after Figure Four on page fourteen specifies the conjectural minimizing counts at the interval endpoints."
+        },
+        "dependencies": "The Lean proposition defines its probability and entropy expressions locally and imports Mathlib. Equation Thirty-Five and the fixed Schur-concavity declaration support comparison within each given protected sum. Comparing the minima across sums is the obligation of the frozen conjecture.",
+        "domains": "The cut denominator and the protected dimension are natural numbers, with a lower bound of two on the denominator. Spectra are real-valued functions on the finite set of protected indices, constrained coordinatewise to a closed real interval.",
+        "evidence": {
+          "audit_sha256": "36f9a77d6d6cb073eefa32ef58263f91e3646a93c5605e16258fd1ec238f3b56",
+          "owner_pull_request": 1,
+          "proposal_sha256": "edb15b711f8819985f72d867794b23916b5687b4227ad008e270183b5a178237"
+        },
+        "nonvacuity": "The denominator condition orders the two endpoints, so choosing the lower endpoint in every position gives a feasible spectrum. Each rounded half gives a legitimate count of lower endpoints, including the empty case.",
+        "preparer": "site-publication-9efa2687af5573b8d95bbf20b160a559cc558111",
+        "reviewer": "site-review--bSjMiahZBikcXZ-DjNMNjkAJQGDIOh2vvnIljKk5Zo",
+        "source_sha256": "db258fafe4369bb37b1aced906cc30939c151d4203f5eabb6475efce341b1fc3",
+        "target_digest": "479933c0788321d93fb1e3acbdc4bd19db27a2e9647b3a88fc9f4a5b245ffa6f"
+      },
       "source": {
         "authors": [
           "Kyle Monkman",
@@ -35,7 +59,7 @@
         "revision": "9efa2687af5573b8d95bbf20b160a559cc558111",
         "sha256": "db258fafe4369bb37b1aced906cc30939c151d4203f5eabb6475efce341b1fc3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "479933c0788321d93fb1e3acbdc4bd19db27a2e9647b3a88fc9f4a5b245ffa6f"
     }
   }
