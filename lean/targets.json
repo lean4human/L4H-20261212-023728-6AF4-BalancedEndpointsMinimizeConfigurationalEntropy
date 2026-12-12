@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023728-6AF4-BalancedEndpointsMinimizeConfigurationalEntropy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $c=(c_1,\\ldots,c_\\Delta)\\in[a,b]^\\Delta$, let $p_k(c)$ be the probability of $k$ successes in independent Bernoulli trials with success probabilities $c_i$. Thus\n$$\np_k(c)=\\sum_{\\substack{I\\subseteq\\{1,\\ldots,\\Delta\\}\\\\ |I|=k}}\n\\prod_{i\\in I}c_i\\prod_{i\\notin I}(1-c_i),\n\\qquad 0\\le k\\le\\Delta,\n$$\nwhere both products use indices in $\\{1,\\ldots,\\Delta\\}$. With natural logarithms and $0\\log 0=0$, set\n$$\nh(t)=-t\\log t-(1-t)\\log(1-t),\\qquad\nS_c(c)=\\sum_{i=1}^{\\Delta}h(c_i)+\\sum_{k=0}^{\\Delta}p_k(c)\\log p_k(c).\n$$\n\nProve the conjectured global minimum. For either $j=\\lfloor\\Delta/2\\rfloor$ or $j=\\lceil\\Delta/2\\rceil$, let $c^{(j)}$ have $j$ coordinates equal to $a$ and $\\Delta-j$ coordinates equal to $b$. Show that $c^{(j)}$ is feasible and\n$$\nS_c(c^{(j)})\\le S_c(c)\\qquad\\text{for every }c\\in[a,b]^\\Delta.\n$$\nThus the conjectured minimum is the entropy of the equally split endpoint configuration when $\\Delta$ is even, and of either endpoint configuration with counts differing by one when $\\Delta$ is odd.",
+          "title": "Monkman–Sirker conjecture on evenly split endpoints for minimum configurational entropy",
+          "value": "The conjecture would give an explicit sharp minimum for the protected contribution to configurational entropy using only the number of protected modes and the two spectral endpoints. It requires comparing configurations across all admissible protected sums."
+        },
+        "zh": {
+          "statement": "对 $c=(c_1,\\ldots,c_\\Delta)\\in[a,b]^\\Delta$，令 $p_k(c)$ 为成功概率分别为 $c_i$ 的独立伯努利试验恰有 $k$ 次成功的概率。即\n$$\np_k(c)=\\sum_{\\substack{I\\subseteq\\{1,\\ldots,\\Delta\\}\\\\ |I|=k}}\n\\prod_{i\\in I}c_i\\prod_{i\\notin I}(1-c_i),\n\\qquad 0\\le k\\le\\Delta,\n$$\n其中两项乘积的指标均取自 $\\{1,\\ldots,\\Delta\\}$。使用自然对数，并约定 $0\\log 0=0$，定义\n$$\nh(t)=-t\\log t-(1-t)\\log(1-t),\\qquad\nS_c(c)=\\sum_{i=1}^{\\Delta}h(c_i)+\\sum_{k=0}^{\\Delta}p_k(c)\\log p_k(c).\n$$\n\n证明作者猜想的全局最小值。对 $j=\\lfloor\\Delta/2\\rfloor$ 或 $j=\\lceil\\Delta/2\\rceil$，令 $c^{(j)}$ 有 $j$ 个坐标取 $a$，其余 $\\Delta-j$ 个坐标取 $b$。证明 $c^{(j)}$ 可行，且\n$$\nS_c(c^{(j)})\\le S_c(c)\\qquad\\text{对每个 }c\\in[a,b]^\\Delta.\n$$\n当 $\\Delta$ 为偶数时，猜想的最小值由两端点各占一半的配置取得。当 $\\Delta$ 为奇数时，猜想给出的两种配置均可取得最小值，两端点的坐标个数相差一。",
+          "title": "Monkman–Sirker 构型熵端点均分极小值猜想",
+          "value": "这一猜想若成立，只需受保护模的个数和谱区间的两个端点，即可明确给出受保护构型熵的锐下界。它要求比较所有可行的受保护谱总和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kyle Monkman",
+          "Jesko Sirker"
+        ],
+        "locator": "Section Four, subsection Two, part Two, Method One. The conjecture appears on page fourteen. The interval and the free variation of the protected sum are discussed on pages twelve and thirteen, including Equation Thirty-Five. 第四节第二小节第二部分，方法一。猜想段落在第十四页。第十二至十三页给出区间、第三十五式以及允许受保护本征值总和自由变化的假设。",
+        "path": "README.md",
+        "prior_credit": "Kyle Monkman and Jesko Sirker proposed the balanced endpoint configuration and reported examples supporting it. They described the extremal spectrum for each fixed sum. The fixed Trureturing proof of their Schur-concavity conjecture gives the entropy comparison at a fixed sum. / Kyle Monkman 与 Jesko Sirker 提出端点均分配置，并报告了支持猜想的例子。两位作者给出了各固定总和下的极端谱。Trureturing 的固定版本证明了他们的 Schur 凹性猜想，给出了固定总和下的熵比较。",
+        "revision": "9efa2687af5573b8d95bbf20b160a559cc558111",
+        "sha256": "db258fafe4369bb37b1aced906cc30939c151d4203f5eabb6475efce341b1fc3"
+      },
+      "state": "preparing",
+      "target_digest": "479933c0788321d93fb1e3acbdc4bd19db27a2e9647b3a88fc9f4a5b245ffa6f"
+    }
+  }
 }
