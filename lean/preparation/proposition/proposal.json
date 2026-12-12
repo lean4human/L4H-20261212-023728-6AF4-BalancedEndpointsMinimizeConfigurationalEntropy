@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m_1\\ge 2$ be an integer and $\\Delta\\ge 0$ an integer. Set $a=1/m_1$ and $b=1-1/m_1$. In the paper's Method One, $m_1$ is the reciprocal of the fraction for the symmetry-respecting cut and $\\Delta$ counts the protected eigenvalues. Assume, as in that method, that the unprotected eigenvalues can accommodate the prescribed average total particle number while the protected sum varies freely. The optimization concerns the protected contribution $S_c(c)$ over the full box $[a,b]^\\Delta$. The half cut $m_1=2$ gives a singleton interval.",
+      "id": "protected-domain",
+      "lean_fragment": "  ∀ (m delta : ℕ), 2 ≤ m →\n    let lower : ℝ := 1 / (m : ℝ)\n    let upper : ℝ := 1 - lower",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $c=(c_1,\\ldots,c_\\Delta)\\in[a,b]^\\Delta$, let $p_k(c)$ be the probability of $k$ successes in independent Bernoulli trials with success probabilities $c_i$. Thus\n$$\np_k(c)=\\sum_{\\substack{I\\subseteq\\{1,\\ldots,\\Delta\\}\\\\ |I|=k}}\n\\prod_{i\\in I}c_i\\prod_{i\\notin I}(1-c_i),\n\\qquad 0\\le k\\le\\Delta,\n$$\nwhere both products use indices in $\\{1,\\ldots,\\Delta\\}$.",
+      "id": "count-mass",
+      "lean_fragment": "    let mass (c : Fin delta → ℝ) (k : ℕ) : ℝ :=\n      Finset.sum ((Finset.univ : Finset (Fin delta)).powersetCard k) fun selected =>\n        Finset.prod selected (fun i => c i) *\n          Finset.prod (Finset.univ \\ selected) (fun i => 1 - c i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With natural logarithms and $0\\log 0=0$, set\n$$\nh(t)=-t\\log t-(1-t)\\log(1-t),\\qquad\nS_c(c)=\\sum_{i=1}^{\\Delta}h(c_i)+\\sum_{k=0}^{\\Delta}p_k(c)\\log p_k(c).\n$$",
+      "id": "configurational-entropy",
+      "lean_fragment": "    let entropyTerm : ℝ → ℝ := fun p => -(p * Real.log p)\n    let mass (c : Fin delta → ℝ) (k : ℕ) : ℝ :=\n      Finset.sum ((Finset.univ : Finset (Fin delta)).powersetCard k) fun selected =>\n        Finset.prod selected (fun i => c i) *\n          Finset.prod (Finset.univ \\ selected) (fun i => 1 - c i)\n    let configurationalEntropy (c : Fin delta → ℝ) : ℝ :=\n      Finset.sum Finset.univ (fun i => entropyTerm (c i) + entropyTerm (1 - c i)) -\n        Finset.sum (Finset.range (delta + 1)) (fun k => entropyTerm (mass c k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For either $j=\\lfloor\\Delta/2\\rfloor$ or $j=\\lceil\\Delta/2\\rceil$, let $c^{(j)}$ have $j$ coordinates equal to $a$ and $\\Delta-j$ coordinates equal to $b$.",
+      "id": "balanced-endpoint-counts",
+      "lean_fragment": "    ∀ (lowerCount : ℕ),\n      (lowerCount = delta / 2 ∨ lowerCount = (delta + 1) / 2) →\n      let balanced : Fin delta → ℝ := fun i =>\n        if i.val < lowerCount then lower else upper",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $c^{(j)}$ is feasible and\n$$\nS_c(c^{(j)})\\le S_c(c)\\qquad\\text{for every }c\\in[a,b]^\\Delta.\n$$",
+      "id": "candidate-feasibility",
+      "lean_fragment": "      let balanced : Fin delta → ℝ := fun i =>\n        if i.val < lowerCount then lower else upper\n      (∀ i, balanced i ∈ Set.Icc lower upper) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $c^{(j)}$ is feasible and\n$$\nS_c(c^{(j)})\\le S_c(c)\\qquad\\text{for every }c\\in[a,b]^\\Delta.\n$$\nThus the conjectured minimum is the entropy of the equally split endpoint configuration when $\\Delta$ is even, and of either endpoint configuration with counts differing by one when $\\Delta$ is odd.",
+      "id": "global-lower-bound",
+      "lean_fragment": "      (∀ i, balanced i ∈ Set.Icc lower upper) ∧\n        ∀ (c : Fin delta → ℝ), (∀ i, c i ∈ Set.Icc lower upper) →\n          configurationalEntropy balanced ≤ configurationalEntropy c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9efa2687af5573b8d95bbf20b160a559cc558111",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the probability of each particle count by a finite sum over subsets. It states that both nearest equal splits between the endpoints are feasible and that each attains the minimum over the whole box of protected spectra.",
+      "credit": "Kyle Monkman and Jesko Sirker proposed the split in the first arXiv version of their 2023 paper after examining small dimensions and numerical examples. The cited Trureturing theorem supplies the comparison for spectra with the same sum.",
+      "motivation": "A symmetry-respecting cut constrains a set of correlation eigenvalues to a closed interval. When the protected sum may vary freely, an explicit minimizer would give a sharp bound for the protected contribution using the interval endpoints and the number of protected eigenvalues.",
+      "statement": "For $c=(c_1,\\ldots,c_\\Delta)\\in[a,b]^\\Delta$, let $p_k(c)$ be the probability of $k$ successes in independent Bernoulli trials with success probabilities $c_i$. Thus\n$$\np_k(c)=\\sum_{\\substack{I\\subseteq\\{1,\\ldots,\\Delta\\}\\\\ |I|=k}}\n\\prod_{i\\in I}c_i\\prod_{i\\notin I}(1-c_i),\n\\qquad 0\\le k\\le\\Delta,\n$$\nwhere both products use indices in $\\{1,\\ldots,\\Delta\\}$. With natural logarithms and $0\\log 0=0$, set\n$$\nh(t)=-t\\log t-(1-t)\\log(1-t),\\qquad\nS_c(c)=\\sum_{i=1}^{\\Delta}h(c_i)+\\sum_{k=0}^{\\Delta}p_k(c)\\log p_k(c).\n$$\n\nProve the conjectured global minimum. For either $j=\\lfloor\\Delta/2\\rfloor$ or $j=\\lceil\\Delta/2\\rceil$, let $c^{(j)}$ have $j$ coordinates equal to $a$ and $\\Delta-j$ coordinates equal to $b$. Show that $c^{(j)}$ is feasible and\n$$\nS_c(c^{(j)})\\le S_c(c)\\qquad\\text{for every }c\\in[a,b]^\\Delta.\n$$\nThus the conjectured minimum is the entropy of the equally split endpoint configuration when $\\Delta$ is even, and of either endpoint configuration with counts differing by one when $\\Delta$ is odd.",
+      "title": "Monkman–Sirker conjecture on evenly split endpoints for minimum configurational entropy"
+    },
+    "zh": {
+      "contribution": "目标以有限子集和表达各个粒子数的概率，要求验证两种最接近均分的端点配置都属于闭区间盒，并且都在整个盒内取得构型熵的最小值。",
+      "credit": "Kyle Monkman 与 Jesko Sirker 在二〇二三年论文的 arXiv 第一版中依据低维分析和数值例子提出这一猜想。所引 Trureturing 定理给出了总和相同的谱之间的构型熵比较。",
+      "motivation": "保持对称性的切分把一组受保护的关联矩阵本征值限制在闭区间内。当这些本征值的总和可以自由变化时，确定全局极小配置即可仅用区间端点与受保护本征值的个数给出锐下界。",
+      "statement": "对 $c=(c_1,\\ldots,c_\\Delta)\\in[a,b]^\\Delta$，令 $p_k(c)$ 为成功概率分别为 $c_i$ 的独立伯努利试验恰有 $k$ 次成功的概率。即\n$$\np_k(c)=\\sum_{\\substack{I\\subseteq\\{1,\\ldots,\\Delta\\}\\\\ |I|=k}}\n\\prod_{i\\in I}c_i\\prod_{i\\notin I}(1-c_i),\n\\qquad 0\\le k\\le\\Delta,\n$$\n其中两项乘积的指标均取自 $\\{1,\\ldots,\\Delta\\}$。使用自然对数，并约定 $0\\log 0=0$，定义\n$$\nh(t)=-t\\log t-(1-t)\\log(1-t),\\qquad\nS_c(c)=\\sum_{i=1}^{\\Delta}h(c_i)+\\sum_{k=0}^{\\Delta}p_k(c)\\log p_k(c).\n$$\n\n证明作者猜想的全局最小值。对 $j=\\lfloor\\Delta/2\\rfloor$ 或 $j=\\lceil\\Delta/2\\rceil$，令 $c^{(j)}$ 有 $j$ 个坐标取 $a$，其余 $\\Delta-j$ 个坐标取 $b$。证明 $c^{(j)}$ 可行，且\n$$\nS_c(c^{(j)})\\le S_c(c)\\qquad\\text{对每个 }c\\in[a,b]^\\Delta.\n$$\n当 $\\Delta$ 为偶数时，猜想的最小值由两端点各占一半的配置取得。当 $\\Delta$ 为奇数时，猜想给出的两种配置均可取得最小值，两端点的坐标个数相差一。",
+      "title": "Monkman–Sirker 构型熵端点均分极小值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023728-6AF4-BalancedEndpointsMinimizeConfigurationalEntropy",
+  "review_scope": {
+    "boundary_cases": "The half cut has coincident endpoints at one half, as stated on page twelve. In dimension zero the empty spectrum is available and the empty product gives the mass one at count zero. In dimension one the count distinguishes the Bernoulli outcomes and configurational entropy is zero.",
+    "correspondence": {
+      "conclusion": "For each of the two rounded halves of the protected dimension, the vector with that many lower endpoints and the remaining upper endpoints lies in the box and has entropy no larger than any vector in that box. The two counts coincide in even dimension and differ by one in odd dimension.",
+      "correspondence": "Finite subsets of the Lean index type encode the success positions of Equation Fifteen. The subtraction of count entropy implements the configurational entropy after Equation Seventeen. The first coordinates represent a chosen ordering of the endpoint multiset, and the two conjuncts express attainment and the universal lower bound.",
+      "definitions": "Section Three, subsection One, gives the probability of each particle count in Equation Fifteen. Equation Seventeen and the paragraph following it give the sum of binary entropies, the number entropy, and their difference. Page twelve gives the interval for the protected eigenvalues.",
+      "hypotheses": "The cut denominator is an integer at least two and the dimension is the number of protected eigenvalues. The unprotected part is assumed able to maintain the prescribed average total particle number across the allowed protected sums. The mathematical optimization consequently uses the full closed box of protected coordinates.",
+      "reviewer": "site-review--bSjMiahZBikcXZ-DjNMNjkAJQGDIOh2vvnIljKk5Zo",
+      "scope": "The target covers the abstract protected-spectrum minimization posed under the free-sum premise in Method One. Physical attainability in a specified Hamiltonian, the stronger bounds for particular cuts in Method Two, and a classification of all minimizers are outside that question.",
+      "source_statement": "The first arXiv version of the Monkman and Sirker paper poses the free-sum optimization after Figure Three on page thirteen. The second running paragraph after Figure Four on page fourteen specifies the conjectural minimizing counts at the interval endpoints."
+    },
+    "dependencies": "The Lean proposition defines its probability and entropy expressions locally and imports Mathlib. Equation Thirty-Five and the fixed Schur-concavity declaration support comparison within each given protected sum. Comparing the minima across sums is the obligation of the frozen conjecture.",
+    "domains": "The cut denominator and the protected dimension are natural numbers, with a lower bound of two on the denominator. Spectra are real-valued functions on the finite set of protected indices, constrained coordinatewise to a closed real interval.",
+    "nonvacuity": "The denominator condition orders the two endpoints, so choosing the lower endpoint in every position gives a feasible spectrum. Each rounded half gives a legitimate count of lower endpoints, including the empty case.",
+    "preparer": "site-publication-9efa2687af5573b8d95bbf20b160a559cc558111",
+    "reviewer": "site-review--bSjMiahZBikcXZ-DjNMNjkAJQGDIOh2vvnIljKk5Zo",
+    "source_sha256": "db258fafe4369bb37b1aced906cc30939c151d4203f5eabb6475efce341b1fc3",
+    "target_digest": "479933c0788321d93fb1e3acbdc4bd19db27a2e9647b3a88fc9f4a5b245ffa6f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kyle Monkman",
+      "Jesko Sirker"
+    ],
+    "locator": "Section Four, subsection Two, part Two, Method One. The conjecture appears on page fourteen. The interval and the free variation of the protected sum are discussed on pages twelve and thirteen, including Equation Thirty-Five. 第四节第二小节第二部分，方法一。猜想段落在第十四页。第十二至十三页给出区间、第三十五式以及允许受保护本征值总和自由变化的假设。",
+    "path": "README.md",
+    "prior_credit": "Kyle Monkman and Jesko Sirker proposed the balanced endpoint configuration and reported examples supporting it. They described the extremal spectrum for each fixed sum. The fixed Trureturing proof of their Schur-concavity conjecture gives the entropy comparison at a fixed sum. / Kyle Monkman 与 Jesko Sirker 提出端点均分配置，并报告了支持猜想的例子。两位作者给出了各固定总和下的极端谱。Trureturing 的固定版本证明了他们的 Schur 凹性猜想，给出了固定总和下的熵比较。",
+    "revision": "9efa2687af5573b8d95bbf20b160a559cc558111",
+    "sha256": "db258fafe4369bb37b1aced906cc30939c151d4203f5eabb6475efce341b1fc3"
+  },
+  "source_digest": "db258fafe4369bb37b1aced906cc30939c151d4203f5eabb6475efce341b1fc3",
+  "sources": {
+    "README.md": {
+      "sha256": "db258fafe4369bb37b1aced906cc30939c151d4203f5eabb6475efce341b1fc3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m delta : ℕ), 2 ≤ m →\n    let lower : ℝ := 1 / (m : ℝ)\n    let upper : ℝ := 1 - lower\n    let entropyTerm : ℝ → ℝ := fun p => -(p * Real.log p)\n    let mass (c : Fin delta → ℝ) (k : ℕ) : ℝ :=\n      Finset.sum ((Finset.univ : Finset (Fin delta)).powersetCard k) fun selected =>\n        Finset.prod selected (fun i => c i) *\n          Finset.prod (Finset.univ \\ selected) (fun i => 1 - c i)\n    let configurationalEntropy (c : Fin delta → ℝ) : ℝ :=\n      Finset.sum Finset.univ (fun i => entropyTerm (c i) + entropyTerm (1 - c i)) -\n        Finset.sum (Finset.range (delta + 1)) (fun k => entropyTerm (mass c k))\n    ∀ (lowerCount : ℕ),\n      (lowerCount = delta / 2 ∨ lowerCount = (delta + 1) / 2) →\n      let balanced : Fin delta → ℝ := fun i =>\n        if i.val < lowerCount then lower else upper\n      (∀ i, balanced i ∈ Set.Icc lower upper) ∧\n        ∀ (c : Fin delta → ℝ), (∀ i, c i ∈ Set.Icc lower upper) →\n          configurationalEntropy balanced ≤ configurationalEntropy c\n",
+    "state": "preparing",
+    "target_digest": "479933c0788321d93fb1e3acbdc4bd19db27a2e9647b3a88fc9f4a5b245ffa6f"
+  },
+  "target_id": "proposition"
+}

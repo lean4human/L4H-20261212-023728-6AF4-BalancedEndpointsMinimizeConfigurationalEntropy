@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The half cut has coincident endpoints. The natural dimension includes zero, as in the example on page sixteen, and the finite type then has no coordinates.",
+      "clause": "protected-domain",
+      "conclusion": "The parameter declarations supply exactly the protected interval used for the candidate and each comparison spectrum.",
+      "definitions": "Real division defines the lower endpoint as the reciprocal and the upper endpoint as its complement. Finite coordinate functions represent the protected spectrum.",
+      "dependencies": "The final coordinate membership predicates use the interval endpoints defined here. No extra equality of protected sums occurs in those predicates.",
+      "hypotheses": "The free variation of the protected sum, conditional on adjustment by the unprotected spectrum, is represented by the full box used in the final comparison.",
+      "nonvacuity": "The denominator bound makes the real denominator positive and the lower endpoint no greater than the upper endpoint, so the box contains a constant spectrum.",
+      "quantifiers": "The target ranges over every natural cut denominator satisfying the lower bound of two and every natural number of protected coordinates.",
+      "scope_and_credit": "Page eleven defines the integer cut denominator and page twelve states the protected interval and half cut. Reference Twenty-Seven supplies the spectral restriction cited by Monkman and Sirker.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-failure and all-success counts use an empty success or failure product. With zero coordinates, the empty subset contributes mass one at count zero.",
+      "clause": "count-mass",
+      "conclusion": "The finite sum is the probability of the specified count, with a term for every success pattern of that exact size, as in Equation Fifteen.",
+      "definitions": "A subset records successes and its finite complement records failures. The products are respectively the success probabilities and their complements.",
+      "dependencies": "The count law uses the finite powerset restricted by cardinality and the complement relative to the complete finite index set. The entropy consumes this law directly.",
+      "hypotheses": "The inherited box restrictions place every probability between zero and one. The product of success and failure terms encodes independence as in the diagonal product state.",
+      "nonvacuity": "For each count between zero and the dimension a success subset of that size exists. For allowed denominators the endpoints are strictly inside the unit interval.",
+      "quantifiers": "For every protected spectrum and count, the mass sums once over each size-matched subset of the finite coordinate set. The entropy uses counts from zero through the dimension.",
+      "scope_and_credit": "Equation Fifteen follows from the product eigenvalues in Equations Thirteen and Fourteen of the original paper. This clause specializes the same law to the protected coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At probability zero the entropy term vanishes in Lean. In zero dimension the coordinate sum vanishes and the sole mass is one, so the count entropy also vanishes.",
+      "clause": "configurational-entropy",
+      "conclusion": "Subtracting the sum of the negative count terms adds the probability times log probability terms, in agreement with both displayed entropy formulas.",
+      "definitions": "The entropy term is the negative of a probability times its natural logarithm. Adding the term for a coordinate and its complement gives binary entropy.",
+      "dependencies": "The definition uses the mass of the previous clause and the real logarithm from Mathlib. The resulting real value is the objective on both sides of the final comparison.",
+      "hypotheses": "The permitted spectrum supplies Bernoulli probabilities and the finite mass supplies the probability of each count. The zero-log convention is represented by multiplication with zero.",
+      "nonvacuity": "For a one-coordinate spectrum the two possible count masses are the coordinate and its complement, giving zero configurational entropy for every allowed coordinate.",
+      "quantifiers": "The binary contribution is summed over every coordinate, and the number entropy over every integer count from zero through the protected dimension.",
+      "scope_and_credit": "Equation Seventeen defines the total entropy, and its following paragraph defines number entropy and configurational entropy. The sign of the difference follows that paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension zero both counts are zero. At the half cut both endpoints take the same value, so every position has that value regardless of its endpoint assignment.",
+      "clause": "balanced-endpoint-counts",
+      "conclusion": "This realizes each configuration proposed on page fourteen, with equal counts in even dimension and the two complementary nearest splits in odd dimension.",
+      "definitions": "Natural division by two gives the lower rounded half, and adding one before natural division gives the upper rounded half. The index test assigns the first chosen positions the lower endpoint.",
+      "dependencies": "Reindexing preserves the finite coordinate sum and permutes the success subsets in the count law, so choosing the first positions as lower endpoints preserves the objective.",
+      "hypotheses": "Each allowed count is at most the protected dimension. The definition then supplies the required number of remaining positions at the upper endpoint.",
+      "nonvacuity": "Each rounded half is a natural number satisfying the disjunctive hypothesis. The threshold construction on the finite index type gives an actual vector for both choices.",
+      "quantifiers": "The universal count variable is restricted by a disjunction to either the lower or upper rounded half of the protected dimension.",
+      "scope_and_credit": "Monkman and Sirker give both parity cases in the conjecture after Figure Four on page fourteen. A specified index ordering represents the unordered endpoint counts in their text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When endpoints coincide the candidate lies in the singleton interval. In the zero-dimensional case the coordinate membership statement holds on the empty index set.",
+      "clause": "candidate-feasibility",
+      "conclusion": "The coordinate membership condition establishes that the claimed optimum is attained at a feasible spectrum in the mathematical box.",
+      "definitions": "The vector takes the two values defining the lower and upper endpoints, and the closed interval includes both of its endpoints.",
+      "dependencies": "Feasibility follows from endpoint order and the candidate definition. It needs neither the fixed-sum extremal comparison nor physical realization by a particular system.",
+      "hypotheses": "The denominator is at least two, which implies that its reciprocal is at most one half and hence at most the complementary upper endpoint.",
+      "nonvacuity": "The index threshold defines an actual spectrum independently of the comparison spectrum. Including feasibility gives a witness to attainment of the bound.",
+      "quantifiers": "For every admissible lower-endpoint count the first conjunct requires coordinate membership at every protected index of the selected vector.",
+      "scope_and_credit": "The page fourteen conjecture identifies a configuration attaining the minimum in the page twelve interval under the page thirteen free-sum premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes the singleton half cut and the empty spectrum. In odd dimension feasibility and universal comparison for both candidates imply that their achieved minima coincide.",
+      "clause": "global-lower-bound",
+      "conclusion": "The inequality places the candidate entropy on the lesser side. Combined with candidate feasibility it states the exact minimum value through its attaining configuration.",
+      "definitions": "The two sides evaluate the same configurational entropy function on the candidate and the arbitrary feasible spectrum, respectively.",
+      "dependencies": "Equation Thirty-Five and the cited Schur-concavity result compare spectra within a common sum. The universal lower bound in this target includes comparisons between distinct sums.",
+      "hypotheses": "Coordinatewise interval membership is the hypothesis on the comparison spectrum. The free-sum assumption allows comparison without a shared protected total.",
+      "nonvacuity": "The interval is nonempty and the balanced vector is a feasible candidate. The comparison also ranges over every constant spectrum with coordinate in the interval.",
+      "quantifiers": "For each rounded half, the second conjunct universally quantifies over every real protected spectrum with all coordinates in the closed box.",
+      "scope_and_credit": "The free-sum question after Figure Three and the hypothesized endpoint counts after Figure Four are the same Method One optimization. The separate Schur-concavity conjecture is posed on page seven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edb15b711f8819985f72d867794b23916b5687b4227ad008e270183b5a178237",
+  "repository": "lean4human/L4H-20261212-023728-6AF4-BalancedEndpointsMinimizeConfigurationalEntropy",
+  "reviewer_operation": "site-review--bSjMiahZBikcXZ-DjNMNjkAJQGDIOh2vvnIljKk5Zo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version of the original paper defines the count law and both entropies on pages five and six. Method One specifies the protected interval on page twelve, poses the optimization under free variation of the protected sum on page thirteen, and states the attaining endpoint counts for both parities on page fourteen. The clauses anchor the full closed-box problem, objective, candidate counts, candidate feasibility, and the minimum comparison in the frozen manuscript and target. Equation Thirty-Five describes the extremal spectrum for each fixed sum. With the cited Schur-concavity result, minimizing along those fixed-sum extremal spectra and minimizing over the whole box have the same value. The conjecture itself requires the global comparison.",
+  "source_digest": "db258fafe4369bb37b1aced906cc30939c151d4203f5eabb6475efce341b1fc3",
+  "target_id": "proposition"
+}
